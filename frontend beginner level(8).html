@@ -1,0 +1,117 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Video Project</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      color: white;
+      font-size: 24px;
+    }
+
+    /* Video background */
+    video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* Content */
+    .content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    .controls {
+      font-size: 2em;
+      cursor: pointer;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 50px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader">Loading...</div>
+
+  <!-- Background Video -->
+  <video id="bgVideo" autoplay muted loop>
+    <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Content -->
+  <div class="content">
+    <h1>Sahand Ghavidel</h1>
+    <div class="controls">
+      <i id="playPauseBtn" class="fas fa-pause"></i>
+    </div>
+  </div>
+
+  <script>
+    // Preloader
+    window.addEventListener("load", function() {
+      document.getElementById("preloader").style.display = "none";
+    });
+
+    // Play / Pause control
+    const video = document.getElementById("bgVideo");
+    const btn = document.getElementById("playPauseBtn");
+
+    btn.addEventListener("click", function() {
+      if (video.paused) {
+        video.play();
+        btn.classList.remove("fa-play");
+        btn.classList.add("fa-pause");
+      } else {
+        video.pause();
+        btn.classList.remove("fa-pause");
+        btn.classList.add("fa-play");
+      }
+    });
+  </script>
+</body>
+</html>
+```
